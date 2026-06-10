@@ -64,6 +64,7 @@
 
 .mainContent {
   min-width: 0;
+  position: relative;
 }
 
 .header {
@@ -77,6 +78,9 @@
   justify-content: space-between;
   gap: 24px;
   border-bottom: 1px solid #eef2f6;
+  position: sticky;
+  top: 0;
+  z-index: 40;
 }
 
 .headerLeft {
@@ -93,6 +97,14 @@
 .mobileMenuButton {
   display: none !important;
   border-radius: 12px !important;
+}
+
+.breadcrumbLink {
+  color: #1677ff;
+}
+
+.breadcrumbLink:hover {
+  color: #0958d9;
 }
 
 .mobileDrawer :global(.ant-drawer-body) {
