@@ -91,6 +91,10 @@ const pageMetaMap: Record<string, PageMeta> = {
     title: '04-17 学习展示',
     desc: '展示 2026-04-17 这一天的学习内容：tsconfig、strict、模块解析与目标版本，以及 AI 产品里的可观测性与基础工程能力。',
   },
+  '/learning-20260623': {
+    title: '06-23 学习展示',
+    desc: '展示 2026-06-23 这一天的学习内容：JS 语言运行机制闭环——闭包、作用域链、执行上下文、变量提升、调用栈、var/let/const，以及 Token 与前端 AI 应用。',
+  },
   '/about': {
     title: '关于项目',
     desc: '查看 lucio-learning-hub 的定位、结构和使用方式。',
@@ -172,26 +176,59 @@ const MainLayout = () => {
 
   const menuItems = [
     { key: '/learning-archive', icon: <BookOutlined />, label: '学习归档' },
-    { key: '/learning-showcase', icon: <RadarChartOutlined />, label: '03-26 学习展示' },
-    { key: '/learning-20260330', icon: <RadarChartOutlined />, label: '03-30 学习展示' },
-    { key: '/learning-20260331', icon: <RadarChartOutlined />, label: '03-31 学习展示' },
-    { key: '/learning-20260401', icon: <RadarChartOutlined />, label: '04-01 学习展示' },
-    { key: '/learning-20260402', icon: <RadarChartOutlined />, label: '04-02 学习展示' },
-    { key: '/learning-20260403', icon: <RadarChartOutlined />, label: '04-03 学习展示' },
-    { key: '/learning-20260404', icon: <RadarChartOutlined />, label: '04-04 学习展示' },
-    { key: '/learning-20260405', icon: <RadarChartOutlined />, label: '04-05 学习展示' },
-    { key: '/learning-20260406', icon: <RadarChartOutlined />, label: '04-06 学习展示' },
-    { key: '/learning-20260410', icon: <RadarChartOutlined />, label: '04-10 学习展示' },
-    { key: '/learning-20260411', icon: <RadarChartOutlined />, label: '04-11 学习展示' },
-    { key: '/learning-20260414', icon: <RadarChartOutlined />, label: '04-14 学习展示' },
-    { key: '/learning-20260415', icon: <RadarChartOutlined />, label: '04-15 学习展示' },
-    { key: '/learning-20260416', icon: <RadarChartOutlined />, label: '04-16 学习展示' },
-    { key: '/learning-20260417', icon: <RadarChartOutlined />, label: '04-17 学习展示' },
+    {
+      key: 'march-group',
+      icon: <RadarChartOutlined />,
+      label: '三月学习',
+      children: [
+        { key: '/learning-showcase', label: '03-26 学习展示' },
+        { key: '/learning-20260330', label: '03-30 学习展示' },
+        { key: '/learning-20260331', label: '03-31 学习展示' },
+      ],
+    },
+    {
+      key: 'april-group',
+      icon: <RadarChartOutlined />,
+      label: '四月学习',
+      children: [
+        { key: '/learning-20260401', label: '04-01 学习展示' },
+        { key: '/learning-20260402', label: '04-02 学习展示' },
+        { key: '/learning-20260403', label: '04-03 学习展示' },
+        { key: '/learning-20260404', label: '04-04 学习展示' },
+        { key: '/learning-20260405', label: '04-05 学习展示' },
+        { key: '/learning-20260406', label: '04-06 学习展示' },
+        { key: '/learning-20260410', label: '04-10 学习展示' },
+        { key: '/learning-20260411', label: '04-11 学习展示' },
+        { key: '/learning-20260414', label: '04-14 学习展示' },
+        { key: '/learning-20260415', label: '04-15 学习展示' },
+        { key: '/learning-20260416', label: '04-16 学习展示' },
+        { key: '/learning-20260417', label: '04-17 学习展示' },
+      ],
+    },
+    {
+      key: 'june-group',
+      icon: <RadarChartOutlined />,
+      label: '六月学习',
+      children: [{ key: '/learning-20260623', label: '06-23 学习展示' }],
+    },
     { key: '/about', icon: <ReadOutlined />, label: '关于项目' },
   ]
 
-  const menuKeys = menuItems.map((item) => item.key)
+  const menuKeys = menuItems.flatMap((item) =>
+    'children' in item ? item.children!.map((child) => child.key) : [item.key]
+  )
   const currentKey = getCurrentMenuKey(location.pathname, menuKeys)
+
+  // 根据当前路径确定默认展开的子菜单组
+  const getOpenKeys = (pathname: string): string[] => {
+    const marchKeys = ['/learning-showcase', '/learning-20260330', '/learning-20260331']
+    const aprilKeys = menuKeys.filter((k) => k.startsWith('/learning-202604'))
+    const juneKeys = menuKeys.filter((k) => k.startsWith('/learning-202606'))
+    if (marchKeys.includes(pathname)) return ['march-group']
+    if (aprilKeys.includes(pathname)) return ['april-group']
+    if (juneKeys.includes(pathname)) return ['june-group']
+    return ['march-group', 'april-group', 'june-group']
+  }
   const currentMeta = getPageMeta(location.pathname)
   const breadcrumbMeta = getBreadcrumbMeta(location.pathname, currentMeta.title)
   const breadcrumbItems: BreadcrumbProps['items'] = breadcrumbMeta.map((item, index) => {
@@ -224,6 +261,7 @@ const MainLayout = () => {
           <Menu
             mode="inline"
             selectedKeys={[currentKey]}
+            defaultOpenKeys={getOpenKeys(location.pathname)}
             items={menuItems}
             onClick={({ key }) => navigate(key)}
           />
@@ -240,6 +278,7 @@ const MainLayout = () => {
         <Menu
           mode="inline"
           selectedKeys={[currentKey]}
+          defaultOpenKeys={getOpenKeys(location.pathname)}
           items={menuItems}
           onClick={({ key }) => {
             navigate(key)

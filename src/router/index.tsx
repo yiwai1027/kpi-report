@@ -18,6 +18,7 @@ const Learning20260414 = lazy(() => import('../pages/Learning20260414'))
 const Learning20260415 = lazy(() => import('../pages/Learning20260415'))
 const Learning20260416 = lazy(() => import('../pages/Learning20260416'))
 const Learning20260417 = lazy(() => import('../pages/Learning20260417'))
+const Learning20260623 = lazy(() => import('../pages/Learning20260623'))
 const LearningArchive = lazy(() => import('../pages/LearningArchive'))
 const LearningArchiveDetail = lazy(() => import('../pages/LearningArchiveDetail'))
 const MainLayout = lazy(() => import('../layouts/MainLayout'))
@@ -93,6 +94,10 @@ const router = createBrowserRouter([
       {
         path: '/learning-20260417',
         element: withSuspense(<Learning20260417 />),
+      },
+      {
+        path: '/learning-20260623',
+        element: withSuspense(<Learning20260623 />),
       },
       {
         path: '/learning-archive',

@@ -268,6 +268,32 @@ export const learningArchiveData: LearningDayRecord[] = [
     outputs: ['tsconfig 是干嘛的？', 'strict 模式为什么重要？', '写出一段 AI 可观测性理解'],
     status: '已沉淀为页面',
   },
+  {
+    date: '2026-06-23',
+    weekday: 'Monday',
+    duration: '1-1.5 小时',
+    track: '前端求职冲刺期（六月底求职加速版）',
+    frontend: [
+      'JS 闭包与作用域（定义、应用场景、内存泄漏）',
+      '作用域链与词法作用域',
+      '执行上下文、调用栈、变量提升',
+      'var / let / const 三大区别',
+    ],
+    ai: ['Token 概念与前端 AI 应用的工程关注点'],
+    minimum: [
+      '闭包定义 + 2 个应用场景（口述版）',
+      'var/let/const 区别（口述版）',
+      'Token 1 句面试表达',
+    ],
+    outputs: [
+      '闭包是什么？怎么用？为什么会导致内存泄漏？',
+      '作用域链和闭包什么关系？',
+      'var/let/const 有什么区别？',
+      '什么是执行上下文？为什么 var 会变量提升？',
+      'Token 在前端 AI 应用里为什么重要？',
+    ],
+    status: '已沉淀为页面',
+  },
 ]
 
 export const learningArchiveMap = Object.fromEntries(
